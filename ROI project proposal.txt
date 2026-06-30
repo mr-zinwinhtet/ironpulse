@@ -1,0 +1,39 @@
+# Project Specification: Road Surface Classifier App (Cost-Optimized)
+
+## 1. Project Overview
+Build a Python web application that allows a user to upload a cropped Region of Interest (ROI) photo of a street surface. The app will classify the surface as **Dry**, **Wet**, or **Snow** using two selectable, strictly free analysis engines.
+
+## 2. Tech Stack
+- **UI Framework:** PURE HTML or JAVA script ( I only want to see two label -- (1) original image name (2) result (Snow, Dry, Wet) )
+- **Image Processing:** OpenCV (`opencv-python`), Pillow (`PIL`)
+- **APIs:** Hugging Face Hub (`huggingface_hub`) - Free tier
+- **Environment:** `.env` file for the Hugging Face API key.
+
+## 3. UI Requirements
+1. **Header:** Title "Road Surface Conditions Classifier"
+2. **Input:** File uploader that accepts `.jpg` and `.png`.
+3. **Control:** A Radio Button group to select the engine:
+   - Option A: "OpenCV (Heuristics / No AI)"
+   - Option B: "Hugging Face Zero-Shot (Free AI)"
+   - Option C: Groq 
+4. **Output:** - Display the uploaded image.
+   - Display the final classification (Wet, Dry, or Snow) in a clear, large font.
+   - Expandable section showing the raw data/JSON returned for debugging.
+
+## 4. Engine Implementation Details
+
+### Engine A: OpenCV (Rule-Based Heuristics)
+Write a function that uses OpenCV to analyze the image pixels. 
+- **Snow:** Convert to HSV color space. Mask for high 'Value' (brightness) and low 'Saturation' (white/gray). If the percentage of these pixels > 40%, return "Snow".
+- **Wet:** Check for glare and darkening. Wet asphalt is generally darker but has high-intensity reflection spots. If brightness variance is extremely high with dark median pixels, return "Wet".
+- **Dry:** Default fallback if it fails Snow and Wet checks.
+
+### Engine B: Hugging Face Zero-Shot Classification
+Write a function that uses the Hugging Face Inference API (using a model like `openai/clip-vit-base-patch32`).
+- **Input:** Send the image with candidate labels: `["dry road surface", "wet road surface", "snowy road surface"]`.
+- **Logic:** Parse the JSON response, return the label with the highest confidence score, and map it to "Dry", "Wet", or "Snow".
+
+## 5. Execution Instructions for AI Assistant
+- Generate the complete `app.py` file and `requirements.txt`.
+- Add comments explaining where to place the Hugging Face token and Groq token if needed
+- Implement graceful error handling if the API key is missing so the app does not crash.

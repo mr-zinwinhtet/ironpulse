@@ -1,0 +1,38 @@
+Here's your test list for tomorrow:
+
+1. Staff (Cashier) access fix
+- Log in as a cashier account
+- Verify Members, Expirations, Retail, Transactions, Check-In all load with data
+- Confirm Dashboard is hidden from cashier sidebar
+
+2. Check-In focus trap
+- Navigate to CHECK-IN → Kiosk
+- Click random empty areas of the page and sidebar
+- Scan input should never lose focus
+
+3. Members auto-focus
+- Navigate away then back to Members
+- Member ID field should already be focused — no mouse click needed
+
+4. Check-in history seed
+- Run python reset_demo.py
+- Go to CHECK-IN → History
+- Should see populated rows for each of the last 7 days
+- Verify green / orange / red badges all appear
+
+5. Member discount — registration
+- Register a new member with % discount (e.g. 10%)
+- Register another with fixed amount (e.g. 20,000 MMK off)
+- Register one with a reason note
+- Verify paid auto-calculates live as you type
+- Verify form resets cleanly after each submission
+
+6. Member discount — member list
+- Check Active Members table — discounted members should show yellow badge
+- Badge should show the discount amount and reason
+
+7. Member discount — transactions
+- Go to Transactions view
+- Discounted registrations should show a yellow badge in the new Discount column
+- Non-discounted rows should show —
+- Retail sales should show —

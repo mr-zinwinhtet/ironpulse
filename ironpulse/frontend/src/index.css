@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #FF4B11;
+  --color-secondary: #E6440F;
+  --color-dark: #0E1117;
+  --color-surface: #1A1C24;
+}
+
+@keyframes pulse-progress {
+  0% { transform: translateX(-100%); }
+  50% { transform: translateX(0%); }
+  100% { transform: translateX(100%); }
+}
+
+.animate-progress {
+  animation: pulse-progress 1.5s infinite linear;
+}
+
+@layer base {
+  body {
+    @apply bg-dark text-white font-sans;
+  }
+
+  input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(1) opacity(0.5);
+    cursor: pointer;
+  }
+
+  input[type="date"]::-webkit-calendar-picker-indicator:hover {
+    filter: invert(1) opacity(1);
+  }
+}

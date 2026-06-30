@@ -1,0 +1,20 @@
+- to add POS category 
+eg. Purified Water, Energy Drinks, Proteins etc... 
+In POS category, Gym owner can see sales history in POS feature. 
+
+- to add error log including gym_id and programming_error_log so that i can check and fix 
+
+- Gym owner want to know the payment method eg. Kpay, Wave, Cash, etc... 
+
+- need to set roles for each gym , owner, cashier, etc... 
+
+- to add daily status feature in Dashboard 
+
+- When license is near to end, there should be a warning dialog to gym owner to extend or contact the developer 
+
+- To include gym owner's phone and email 
+
+- Gym owner want to see detail by DATE in TRANSACTION HISTORY
+
+- Gym Owner want to see the the cash flow (POS + Expenses) by date range. 
+
